@@ -10,7 +10,7 @@ Program Differences
 Currently the there are a few differences between the Windows program and other platform programs. These are mainly due to the underlying platform differences.
 * Does not support user signals (TODO: eventually support some equivalent system using sockets or mutex)
 * Supports paths with either / or \ for folder separators which means that a MDL file may work on Windows but not *nix
-* Does not support symlinks on Windows XP or earlier
+* Does not support symlinks on Windows XP or earlier. (Note: As of 2/3/15, symlinks do not seem to work on Win8)
 
 
 What You Must Do
