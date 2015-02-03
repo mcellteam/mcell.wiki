@@ -51,10 +51,9 @@ If you are compiling on a Windows machine you must use the [MinGW-w64](http://mi
 **TODO:** Write up a Cygwin guide.
 
 1. You need to [install 7-zip](http://www.7-zip.org/) first to be able to extract the download below
-2. Copy the files "version.h", "mdllex.c", "mdlparse.h", and "mdlparse.c" from a source made on a Linux machine (will need to be re-copied if the .l/.y files change)
-3. Get a Windows version of the "config.h" file
+2. Copy the files "config.h", "version.h", "mdllex.c", "mdlparse.h", and "mdlparse.c" from a source made on a Linux machine (will need to be re-copied if the .l/.y files change)
 4. Download MinGW-w64 for your system:
-    * [download 32-bit](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/rubenvb/gcc-4.7-release/i686-w64-mingw32-gcc-4.7.2-release-win32_rubenvb.7z) (or more generally [here](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/)
+    * [download 32-bit](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/rubenvb/gcc-4.7-release/i686-w64-mingw32-gcc-4.7.2-release-win32_rubenvb.7z) (or more generally [here](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/))
     * [download 64-bit](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/gcc-4.7-release/x86_64-w64-mingw32-gcc-4.7.2-release-win64_rubenvb.7z) (or more generally [here](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/))
 5. Extract the archive somewhere (for example "C:\")
 6. Double-click the file "mingw32env.cmd" or "mingw64env.cmd" in that folder
