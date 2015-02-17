@@ -1,3 +1,13 @@
+# Google Summer of Code 2015 Project Ideas
+
+## Develop a web based graphical interface for designing, visualizing, and analyzing MCell models by means of modern web-programing tools like JavaScript, HTML5, and WebGL
+
+Due to their often complex 3D nature, effective use of MCell requires good tools for designing, visualizing and analyzing simulation models. The availability of a web based GUI for this purpose would greatly facilitate the use of MCell by the biomedical research community and help make the software much more widely accessible. This project will include: a) development of back-end server code written in Go to interact with the MCell simulation engine and process simulation data; b) development of a web facing GUI front-end code in Javascript/HTML5/WebGL for creating 3D MCell models and displaying 3D simulation data. 
+
+* **Required knowledge:** This project requires basic familiarity with web development technologies. Prior experience with Go is a plus but not required.
+* **Potential Mentor:**
+* **Difficulty Level:** medium to hard
+
 ## Parallelization of the MCell simulation engine
 
 The MCell simulation engine currently is serial code. To deal effectively with  the ever growing complexity and size of state-of-the-art MCell models of cellular systems a parallel version of MCell is needed. The MCell code base (written in C) is already structured to take advantage of shared memory parallelism (SMP) and we do have an SMP prototype based on pthreads which however needs additional work. This project would involve taking the existing SMP prototype and develop it into a fully function parallel MCell code. 
