@@ -1,5 +1,7 @@
 # Dynamic Geometries
 
+## How-To
+
 This is a brief write-up that explains how to use dynamic geometries. This option is currently only available in the **dynamic_meshes** branch.
 
 In your main MDL, you should include a line like this:
@@ -64,3 +66,17 @@ One of these geometry files (e.g. divide.002.mdl) should only contain the polygo
     }
 
 Using other MDL commands in one of these "geometry" files may or may not work.
+
+## Warnings/Errors
+
+There are a couple of custom warnings/errors that can be useful when using dynamic geometries. As with any warning in MCell, including these in your MDL is optional.
+
+First, there is **LARGE_MOLECULAR_DISPLACEMENT**, which warns the user if the molecular displacement is larger than the mean radial displacement of any molecule in the simulation. Next, there is **ADD_REMOVE_MESH**, which warns the user if a mesh has been added to or removed from the simulation.
+
+The default option for both of these are **WARNING**, but as with other warnings, they can be set to **ERROR** or **IGNORE**. These go in the **WARNINGS** block along with all the other warnings like this:
+
+    WARNINGS
+    {
+        LARGE_MOLECULAR_DISPLACEMENT = IGNORED
+        ADD_REMOVE_MESH = ERROR
+    }
