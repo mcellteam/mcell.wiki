@@ -17,10 +17,7 @@ The entire main.mdl could be as simple as this:
 
     DEFINE_MOLECULES { vm { DIFFUSION_CONSTANT_3D = 1e-05 } }
 
-    INCLUDE_FILE = "divide.001.mdl"
-
     INSTANTIATE Scene OBJECT {
-      Icosphere OBJECT Icosphere{}
       Release_Site RELEASE_SITE {
         SHAPE = Scene.Icosphere
         MOLECULE = vm
@@ -31,6 +28,7 @@ The entire main.mdl could be as simple as this:
 
 The **list_of_geometry.txt** file is formatted similar to a variable rate constant file. Time is in one column and a file name is in the other. The contents of it should be similar to this:
 
+    0 divide.001.mdl
     1e-05 divide.002.mdl
     2e-05 divide.003.mdl
     3e-05 divide.004.mdl
@@ -42,7 +40,7 @@ The **list_of_geometry.txt** file is formatted similar to a variable rate consta
     9e-05 divide.010.mdl
     0.0001 divide.011.mdl
 
-One of these geometry files (e.g. divide.002.mdl) should only contain the polygon objects and a new instantiation block (and optionally partitions) like this:
+These geometry files (e.g. divide.002.mdl) should only contain the polygon objects and a new instantiation block (and optionally partitions) like this:
 
     Icosphere POLYGON_LIST {
       VERTEX_LIST {
