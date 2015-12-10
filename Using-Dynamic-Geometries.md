@@ -59,7 +59,7 @@ These geometry files (e.g. divide.002.mdl) should only contain the polygon objec
       }
     }
 
-    INSTANTIATE Scene OBJECT {
+    INSTANTIATE DGScene OBJECT {
       Icosphere OBJECT Icosphere{}
     }
 
