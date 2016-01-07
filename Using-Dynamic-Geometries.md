@@ -78,3 +78,13 @@ The default option for both of these are **WARNING**, but as with other warnings
         LARGE_MOLECULAR_DISPLACEMENT = IGNORED
         ADD_REMOVE_MESH = ERROR
     }
+
+## Volume Molecule Placement
+
+There are currently two methods for placing volume molecules after a dynamic geometry event. One method places molecules at some *random position* directly adjacent to the nearest triangle of the enclosing mesh. The other places molecules at the *closest point* adjacent to the nearest triangle of the enclosing mesh. The first method (currently the default) can be explicitly set like this:
+
+**DYNAMIC_GEOMETRY_RANDOM = FALSE**
+
+The other method is enableD by setting this same keyword to true:
+
+**DYNAMIC_GEOMETRY_RANDOM = TRUE**
