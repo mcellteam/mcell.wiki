@@ -2,7 +2,9 @@
 
 ## Overview
 
-This feature is currently only in the **periodic_BC_ng** branch. _Note: Don't use the **periodic_BC** branch. That one is outdated and should be removed._ Currently, only volume molecules are supported.
+* This feature is currently only in the **periodic_BC_ng** branch. 
+* Don't use the **periodic_BC** branch. That one is outdated and should probably be removed.
+* Only volume molecules are supported for now.
 
 There are two forms of periodic boundary conditions available in _MCell_: traditional and mirrored geometry. 
 
@@ -11,6 +13,8 @@ With traditional PBCs, molecules simply wrap around when they hit the edge of bo
 With the mirrored geometry form, the geometry is mirrored in adjacent boxes and molecules do not wrap around. When a molecule hits a boundary, it will continue diffusing in the mirrored adjacent geometry. _Note: this mirrored geometry does not actually exist, but is made possible by keeping careful bookkeeping of all the molecules and the location of the virtual box that they are in._
 
 ## Usage
+
+### Defining the Boundaries
 
 Periodic boundary conditions in _MCell_ are used by defining a periodic box.
 
@@ -25,9 +29,12 @@ Periodic boundary conditions in _MCell_ are used by defining a periodic box.
 
 Like a normal _MCell_ **BOX** object, the **CORNERS** define the lower left and upper right points of the box. Setting **PERIODIC_TRADITIONAL** to **FALSE** will use the mirrored geometry form of periodic boundaries. Each axis can be set to be periodic or not via the **PERIODIC_X/Y/Z** keywords.
 
+There can only be one periodic box and you do **not** need to instantiate it.
+
+### Counting in Virtual Boxes
+
 Counting works very similarly to normal counting in MCell. However, if using mirrored geometry, then you need to specify which "virtual" box that you're counting in like this:
 
     {COUNT[vm,Scene.cell,[1,-2,3]]}=> "./vm.000.dat"
 
-Notice the section with the **[1,-1,0]**. The numbers refer to the X, Y, and Z coordinates of the virtual box respectively. In this example, we are counting all the vm molecules in Scene.cell that is one virtual box over in the positive X direction, two virtual boxes over in the negative Y direction, and three virtual boxes over in the positive Z direction.
-
+Notice the section with the **[1,-2,3]**. The numbers refer to the X, Y, and Z coordinates of the virtual box respectively. In this example, we are counting all the vm molecules in Scene.cell that is one virtual box over in the positive X direction, two virtual boxes over in the negative Y direction, and three virtual boxes over in the positive Z direction.
