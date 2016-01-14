@@ -1,0 +1,33 @@
+# Periodic Boundary Conditions
+
+## Overview
+
+This feature is currently only in the **periodic_BC_ng** branch. _Note: Don't use the **periodic_BC** branch. That one is outdated and should be removed._ Currently, only volume molecules are supported.
+
+There are two forms of periodic boundary conditions available in _MCell_: traditional and mirrored geometry. 
+
+With traditional PBCs, molecules simply wrap around when they hit the edge of boundary. For instance, if a molecule hits the the positive X boundary of the periodic box, then it will wrap around to the negative X boundary and continue diffusing from there.
+
+With the mirrored geometry form, the geometry is mirrored in adjacent boxes and molecules do not wrap around. When a molecule hits a boundary, it will continue diffusing in the mirrored adjacent geometry. _Note: this mirrored geometry does not actually exist, but is made possible by keeping careful bookkeeping of all the molecules and the location of the virtual box that they are in._
+
+## Usage
+
+Periodic boundary conditions in _MCell_ are used by defining a periodic box.
+
+    PERIODIC_BOX
+    {
+      CORNERS = [-0.2, -0.2, -0.2],[0.2, 0.2, 0.2]
+      PERIODIC_TRADITIONAL = FALSE
+      PERIODIC_X = TRUE
+      PERIODIC_Y = TRUE
+      PERIODIC_Z = TRUE
+    }
+
+Like a normal _MCell_ **BOX** object, the **CORNERS** define the lower left and upper right points of the box. Setting **PERIODIC_TRADITIONAL** to **FALSE** will use the mirrored geometry form of periodic boundaries. Each axis can be set to be periodic or not via the **PERIODIC_X/Y/Z** keywords.
+
+Counting works very similarly to normal counting in MCell. However, if using mirrored geometry, then you need to specify which "virtual" box that you're counting in like this:
+
+    {COUNT[vm,Scene.cell,[1,-2,3]]}=> "./vm.000.dat"
+
+Notice the section with the **[1,-1,0]**. The numbers refer to the X, Y, and Z coordinates of the virtual box respectively. In this example, we are counting all the vm molecules in Scene.cell that is one virtual box over in the positive X direction, two virtual boxes over in the negative Y direction, and three virtual boxes over in the positive Z direction.
+
