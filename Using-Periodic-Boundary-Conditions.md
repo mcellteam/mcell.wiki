@@ -4,7 +4,6 @@
 
 * This feature is currently only in the **periodic_BC_ng** branch. 
 * Don't use the **periodic_BC** branch. That one is outdated and should probably be removed.
-* Only volume molecules are supported for now.
 
 There are two forms of periodic boundary conditions available in _MCell_: traditional and mirrored geometry. 
 
