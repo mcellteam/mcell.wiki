@@ -1,4 +1,4 @@
-Note: Support for DREAMM_V3_GROUPED has been removed from the master branch. 
+**Note: Support for DREAMM_V3_GROUPED has been removed from the master branch.**
 
 If you want to generate large amounts of viz data for analysis purposes but don't want to deal with large numbers of files, you can set the `MODE` equal to `DREAMM_V3_GROUPED` in the `VIZ_OUTPUT` section of your mdl. Side note: DReAMM was the primary visualization tool for MCell simulations prior to CellBlender.
 
