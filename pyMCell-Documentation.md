@@ -1,4 +1,4 @@
-Documentation for pyMcell
+Documentation for pyMCell
 
 Function definitions:
 
