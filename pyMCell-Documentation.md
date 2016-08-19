@@ -8,7 +8,7 @@ Most of the functions require the "world" object, which basically contains all t
 
     def create_count(self, world, where, mol_sym, file_path)
 
-Create count generates a reaction output block so that a molecule can is initialized to be counted in a specific region. It packages the swig wrapped mcell functions mcell_create_count, mcell_create_new_output_set and mcell_add_reaction_output_block. Therefore the user simply provides where the want the count, which molecule they want to count and the file path where the want the information output.
+Create count generates a reaction output block so that a molecule can is initialized to be counted in a specific region. It packages the swig wrapped mcell functions [mcell_create_count](#Header1), mcell_create_new_output_set and mcell_add_reaction_output_block. Therefore the user simply provides where the want the count, which molecule they want to count and the file path where the want the information output.
 
     def create_species(self, world, name, D, is_2d)
 
@@ -112,6 +112,7 @@ mcell_assign_surf_class_to_region assigns a given surface class to a given regio
 
 mcell_create_geometrical_release_site is the API function for create a geometrical molecule release site.
 
+#Header1
     mcell_create_count(MCELL_STATE *state, struct sym_entry *target, short orientation, struct sym_entry *location, int report_flags, char *custom_header, struct output_column_list *count_list)
 
 mcell_create_count creates a single count expression and returns it as an output_column list. You must pass in the MCELL_STATE the sym_entry of the target molecule as well as the molecules orientation and location (also a sym_entry). The function also asks for report flags and a custom_header.
