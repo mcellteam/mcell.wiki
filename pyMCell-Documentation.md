@@ -6,13 +6,15 @@ Functions that begin with "mcell_" are basically straight swig wrapped c code (s
 
 Most of the functions require the "world" object, which basically contains all the information about the running simulation. This will probably always be the case unless we do a massive rewrite of MCell. The functions described below are a higher level representation of the swig wrapped c functions. They are the beginning of a transition from the basic swig wrapped c code to a more pythonic interface. Most are made to help the user accomplish tasks without having to call some of the less intuitive c functions. Some simply save the user from having to write code that is superfluous for understanding the simulation but important for the transition from c to python. 
 
-    **create_count**(self, world, where, mol_sym, file_path)
+#### Create Count
+    create_count(self, world, where, mol_sym, file_path)
 
-Create count generates a reaction output block so that a molecule can is initialized to be counted in a specific region. It packages the swig wrapped mcell functions [mcell_create_count](#mcell_create_count), [mcell_create_new_output_set](#mcell_create_new_output_set) and mcell_add_reaction_output_block. Therefore the user simply provides where the want the count, which molecule they want to count and the file path where the want the information output.
+create_count generates a reaction output block so that a molecule can is initialized to be counted in a specific region. It packages the swig wrapped mcell functions [mcell_create_count](#mcell_create_count), [mcell_create_new_output_set](#mcell_create_new_output_set) and mcell_add_reaction_output_block. Therefore the user simply provides where the want the count, which molecule they want to count and the file path where the want the information output.
 
-    **create_species**(self, world, name, D, is_2d)
+####Create Species
+    create_species(self, world, name, D, is_2d)
 
-create_species generates an mcell_species_spec and then fills the structure with basic information      (provided by the function arguments) and then uses the swig wrapped c function mcell_create_species 
+create_species generates an mcell_species_spec and then fills the structure with basic information      (provided by the function arguments) and then uses the swig wrapped c function [mcell_create_species](#mcell_create_species) 
 
     def create_release_site(world, scene, pos_vec3, diam_vec3, shape, number, mol_sym, name)
 
@@ -47,7 +49,8 @@ mcell_set_time_step sets the global timestep for the simulation
     mcell_set_iterations(state, 1000)
 
 mcell_set_iterations sets the number of iterations for the simulation
-
+####Mcell - Create Species
+<a name="mcell_create_species"></a>
     mcell_create_species(MCELL_STATE *state, struct mcell_species_spec *species, mcell_symbol **species_ptr) 
 
 mcell_create_species creates a new species using arguments for the molecule name, diffusion constant, custom time step, and max step length, as well as a boolean for whether the species is 2D.
