@@ -62,6 +62,9 @@ mcell_set_iterations sets the number of iterations for the simulation
 
 mcell_create_species creates a new species using arguments for the molecule name, diffusion constant, custom time step, and max step length, as well as a boolean for whether the species is 2D.
 
+<a name="mcell_create_reaction_rates"></a>
+####Mcell - Create Reaction Rates
+
     mcell_create_reaction_rates(int forwardRateType, double forwardRateConstant, int backwardRateType, double backwardRateConstant)
 
 mcell_create_reaction_rates creates a structure of the reaction rates for specific reactions
