@@ -49,8 +49,9 @@ mcell_set_time_step sets the global timestep for the simulation
     mcell_set_iterations(state, 1000)
 
 mcell_set_iterations sets the number of iterations for the simulation
-####Mcell - Create Species
+
 <a name="mcell_create_species"></a>
+####Mcell - Create Species
     mcell_create_species(MCELL_STATE *state, struct mcell_species_spec *species, mcell_symbol **species_ptr) 
 
 mcell_create_species creates a new species using arguments for the molecule name, diffusion constant, custom time step, and max step length, as well as a boolean for whether the species is 2D.
