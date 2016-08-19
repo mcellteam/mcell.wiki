@@ -6,11 +6,11 @@ Functions that begin with "mcell_" are basically straight swig wrapped c code (s
 
 Most of the functions require the "world" object, which basically contains all the information about the running simulation. This will probably always be the case unless we do a massive rewrite of MCell. The functions described below are a higher level representation of the swig wrapped c functions. They are the beginning of a transition from the basic swig wrapped c code to a more pythonic interface. Most are made to help the user accomplish tasks without having to call some of the less intuitive c functions. Some simply save the user from having to write code that is superfluous for understanding the simulation but important for the transition from c to python. 
 
-    def create_count(self, world, where, mol_sym, file_path)
+    **create_count**(self, world, where, mol_sym, file_path)
 
-Create count generates a reaction output block so that a molecule can is initialized to be counted in a specific region. It packages the swig wrapped mcell functions [mcell_create_count](#abcd), mcell_create_new_output_set and mcell_add_reaction_output_block. Therefore the user simply provides where the want the count, which molecule they want to count and the file path where the want the information output.
+Create count generates a reaction output block so that a molecule can is initialized to be counted in a specific region. It packages the swig wrapped mcell functions [mcell_create_count](#mcell_create_count), [mcell_create_new_output_set](#mcell_create_new_output_set) and mcell_add_reaction_output_block. Therefore the user simply provides where the want the count, which molecule they want to count and the file path where the want the information output.
 
-    def create_species(self, world, name, D, is_2d)
+    **create_species**(self, world, name, D, is_2d)
 
 create_species generates an mcell_species_spec and then fills the structure with basic information      (provided by the function arguments) and then uses the swig wrapped c function mcell_create_species 
 
@@ -112,19 +112,20 @@ mcell_assign_surf_class_to_region assigns a given surface class to a given regio
 
 mcell_create_geometrical_release_site is the API function for create a geometrical molecule release site.
 
-<a name="abcd"></a>
-    mcell_create_count(MCELL_STATE *state, struct sym_entry *target, short orientation, struct sym_entry *location, int report_flags, char *custom_header, struct output_column_list *count_list)
+<a name="mcell_create_count"></a>
+    **mcell_create_count**(MCELL_STATE *state, struct sym_entry *target, short orientation, struct sym_entry *location, int report_flags, char *custom_header, struct output_column_list *count_list)
 
 mcell_create_count creates a single count expression and returns it as an output_column list. You must pass in the MCELL_STATE the sym_entry of the target molecule as well as the molecules orientation and location (also a sym_entry). The function also asks for report flags and a custom_header.
-
-    mcell_create_new_output_set(char *comment, int exact_time, struct output_column *col_head, int file_flags, char *outfile_name)
+    
+    <a name="mcell_create_new_output_set"></a>
+    **mcell_create_new_output_set**(char *comment, int exact_time, struct output_column *col_head, int file_flags, char *outfile_name)
 
 mcell_create_new_output_set creates a new output set. Where output set is the count/trigger block which goes to a single data output file.
 
-    mcell_add_reaction_output_block(MCELL_STATE *state, struct output_set_list *osets, int buffer_size, struct output_times_inlist *otimes)
+    **mcell_add_reaction_output_block**(MCELL_STATE *state, struct output_set_list *osets, int buffer_size, struct output_times_inlist *otimes)
 
 mcell_add_reaction_output_block adds a reaction data output block the to the simulation (world object).
 
-    mcell_create_viz_output(MCELL_STATE *state, char *filename, struct mcell_species *mol_viz_list, long long start, long long end, long long step) 
+    **mcell_create_viz_output**(MCELL_STATE *state, char *filename, struct mcell_species *mol_viz_list, long long start, long long end, long long step) 
 
 mcell_create_viz_ouput creates a new set of viz ouptut to be exported to a specified file.
