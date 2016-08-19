@@ -4,7 +4,11 @@ Function definitions:
 
 Functions that begin with "mcell_" are basically straight swig wrapped c code (specifically the stuff we were exposing for libmcell). Obviously, the way you would design a c api versus a python api are very different. You want to play to the strengths of the language. Python code should feel pythonic; it should use python idioms. Right now, it doesn't do that, but we're slowly moving in the right direction.
 
-Most of the functions require the "world" object, which basically contains all the information about the running simulation. This will probably always be the case unless we do a massive rewrite of MCell. 
+Most of the functions require the "world" object, which basically contains all the information about the running simulation. This will probably always be the case unless we do a massive rewrite of MCell. The functions described below are a higher level representation of the swig wrapped c functions. They are the beginning of a transition from the basic swig wrapped c code to a more pythonic interface. Most are made to help the user accomplish tasks without having to call some of the less intuitive c functions. Some simply save the user from having to write code that is superfluous for understanding the simulation but important for the transition from c to python. 
+
+    def create_count(self, world, where, mol_sym, file_path)
+
+Create count generates a reaction output block so that a molecule can is initialized to be counted in a specific region. It packages the swig wrapped mcell functions mcell_create_count, mcell_create_new_output_set and mcell_add_reaction_output_block. Therefore the user simply provides where the want the count, which molecule they want to count and the file path where the want the information output.
 
     def create_species(self, world, name, D, is_2d)
 
@@ -19,5 +23,15 @@ create_release_site generates a release site (named "name") with diameter diam_v
 create_reaction creates a reaction between the molecules provided in reactants which produces the moleculues provided in products. The rate of the reaction is given as an argument. Other details may be provided. The function begins by inspecting whether or not a mcell species struct (mcell species list) named surf was given. If not, the function generates a NULL one. The function then describes the reaction directions and rates whether reversible (given by backward_rate_constant) or not using the function mcell_create_reaction_rates. finally the reaction is generated using mcell_add_reaction_simplified which is a wrapper function for the swig wrapped c function mcell_add_reaction with some of the more specific details provided by mcell_add_reaction_simplified (subject to change with further development?).
 
     def create_box_verts_elements(half_length)
-    def mcell_create_poly_object(world, scene, poly_obj, mesh_temp)
-    def create_count(world, where, mol_sym, file_path)
+
+create_box_verts_elements creates verteces and edges of a basic cube with volume (2*half_length)^3 centered about the orirgin.
+
+    create_instance_object(self, world, name)
+
+create_instance_object is the same as mcell_create_instance_object.
+
+    create_surf_class(self, world, name)
+
+Next we describe the swig wrapped c functions.
+
+
