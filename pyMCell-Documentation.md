@@ -112,7 +112,7 @@ mcell_assign_surf_class_to_region assigns a given surface class to a given regio
 
 mcell_create_geometrical_release_site is the API function for create a geometrical molecule release site.
 
-#Header1
+# Header1
     mcell_create_count(MCELL_STATE *state, struct sym_entry *target, short orientation, struct sym_entry *location, int report_flags, char *custom_header, struct output_column_list *count_list)
 
 mcell_create_count creates a single count expression and returns it as an output_column list. You must pass in the MCELL_STATE the sym_entry of the target molecule as well as the molecules orientation and location (also a sym_entry). The function also asks for report flags and a custom_header.
