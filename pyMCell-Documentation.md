@@ -32,58 +32,98 @@ create_instance_object is the same as mcell_create_instance_object.
 
     create_surf_class(self, world, name)
 
-Next we describe the swig wrapped c functions used in test_api.py.
+
+**Next we describe the swig wrapped c functions used in test_api.py.**
 
 
     mcell_add_to_species_list(mcell_symbol *species_ptr, bool is_oriented, int orientation, struct mcell_species *species_list)
 
-    mcell_set_time_step(state, 1e-6)
+mcell_add_to_species_list is a general function that creates a linked list of mcell_species from mcell_symbols. This list can be of reactants, produts, or surface classes needed for creating reactions.
+
+    mcell_set_time_step(MCELL_STATE *state, double step)
+
+mcell_set_time_step sets the global timestep for the simulation
 
     mcell_set_iterations(state, 1000)
 
+mcell_set_iterations sets the number of iterations for the simulation
+
     mcell_create_species(MCELL_STATE *state, struct mcell_species_spec *species, mcell_symbol **species_ptr) 
+
+mcell_create_species creates a new species using arguments for the molecule name, diffusion constant, custom time step, and max step length, as well as a boolean for whether the species is 2D.
 
     mcell_create_reaction_rates(int forwardRateType, double forwardRateConstant, int backwardRateType, double backwardRateConstant)
 
+mcell_create_reaction_rates creates a structure of the reaction rates for specific reactions
+
     mcell_add_reaction(struct notifications *notify, double **r_step_release, struct sym_table_head *rxn_sym_table, u_int radial_subdivisions, double vacancy_search_dist2, struct mcell_species *reactants, struct reaction_arrow *react_arrow, struct mcell_species *surf_class, struct mcell_species *products, struct sym_entry *pathname, struct reaction_rates *rates, const char *forward_rate_filename, const char *backward_rate_filename)
+
+mcell_add_reaction adds a single reaction to the simulation.
  
     mcell_delete_species_list(struct mcell_species *species)
 
+mcell_delete_species_list frees all memory associated with an mcell_species list.
+
     mcell_create_surf_class( MCELL_STATE *state, char *surf_class_name, mcell_symbol **sc_sym)
+
+mcell_create_surf_class creates the initial declaration of a surface class.
 
     mcell_add_mol_release_to_surf_class(MCELL_STATE *state, struct sym_entry *sc_sym, struct mcell_species *sm_info, double quantity, int density_or_num, struct sm_dat *smd_list)
 
-    mcell_add_mol_release_to_surf_class(MCELL_STATE *state, struct sym_entry *sc_sym, struct mcell_species *sm_info, double quantity, int density_or_num, struct sm_dat *smd_list) 
+mcell_add_mol_release_to_surf_class creates a surface clase property to release molecules. This class needs  to be added to a surface region.
 
     mcell_add_surf_class_properties(MCELL_STATE *state, int reaction_type, mcell_symbol *sc_sym, mcell_symbol *reactant_sym, short orient) 
 
-    mcell_delete_species_list(struct mcell_species *species)
+mcell_add_surf_class_properties adds a property to a surface class.
 
     mcell_create_instance_object(MCELL_STATE *state, char *name, struct object **new_obj) 
 
+mcell_create_instance_object creates a new instance object. You must provide the state of the system, the name of the object as well as a point to the object itself.
+
     mcell_add_to_vertex_list(double x, double y, double z, struct vertex_list *vertices)
+
+mcell_add_to_vertex_list creates a liked list of mesh vertices belonging to a polygon object.
 
     mcell_add_to_connection_list(int v1, int v2, int v3, struct element_connection_list *elements)
 
+mcell_add_to_connection_list creates a linked list of element connections describing a polygon object.
+
     mcell_create_poly_object(MCELL_STATE *state, struct object *parent, struct poly_object *poly_obj, struct object **new_obj)
+
+mcell_create_poly_object creates a new polygon object.
 
     mcell_create_region(MCELL_STATE *state, struct object *obj_ptr, char *name) 
 
+mcell_create_region creates a named region on a specified object.
+
     mcell_add_to_region_list(struct element_list *elements, u_int region_idx)
+
+mcell_add_to_region_list adds to a linked list elements for a region.
 
     mcell_set_region_elements(struct region *rgn, struct element_list *elements, int normalize_now)
 
+mcell_set_region_elements sets the elements for a region normalizing the region if it's on a polygon list object. It is effectively the same as the mdl_set_region_elements function. It takes the region which will receive the elements, as well as a element list of the elements which will be embedded.
+
     mcell_assign_surf_class_to_region(struct sym_entry *sc_sym, struct region *rgn) 
+
+mcell_assign_surf_class_to_region assigns a given surface class to a given region.
 
     mcell_create_geometrical_release_site(MCELL_STATE *state, struct object *parent, char *site_name, int shape, struct vector3 *position, struct vector3 *diameter, struct mcell_species *mol, double num_molecules, double rel_prob, char *pattern_name, struct object **new_obj)
 
-    make_new_object(MCELL_STATE *state, char *obj_name, int *error_code)
+mcell_create_geometrical_release_site is the API function for create a geometrical molecule release site.
 
     mcell_create_count(MCELL_STATE *state, struct sym_entry *target, short orientation, struct sym_entry *location, int report_flags, char *custom_header, struct output_column_list *count_list)
 
+mcell_create_count creates a single count expression and returns it as an output_column list. You must pass in the MCELL_STATE the sym_entry of the target molecule as well as the molecules orientation and location (also a sym_entry). The function also asks for report flags and a custom_header.
+
     mcell_create_new_output_set(char *comment, int exact_time, struct output_column *col_head, int file_flags, char *outfile_name)
 
+mcell_create_new_output_set creates a new output set. Where output set is the count/trigger block which goes to a single data output file.
 
     mcell_add_reaction_output_block(MCELL_STATE *state, struct output_set_list *osets, int buffer_size, struct output_times_inlist *otimes)
 
+mcell_add_reaction_output_block adds a reaction data output block the to the simulation (world object).
+
     mcell_create_viz_output(MCELL_STATE *state, char *filename, struct mcell_species *mol_viz_list, long long start, long long end, long long step) 
+
+mcell_create_viz_ouput creates a new set of viz ouptut to be exported to a specified file.
