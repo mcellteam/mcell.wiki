@@ -39,7 +39,7 @@ create_instance_object is effectively the same as [mcell_create_instance_object]
 
 
 ##Swig Wrapped Mcell Functions 
-Next we describe the swig wrapped c functions used in test_api.py.
+Next we describe the swig wrapped c functions used in test_api.py. These functions are straigh translations from the original c code and not meant to be handled by the user. The idea is to have python functions which the user will interface with that call these low level swig translations so that the speed and power of c can be handled with the ease and tractability of Python.
 
 <a name="mcell_add_to_species_list"></a>
 ####Mcell - Add to Species List
