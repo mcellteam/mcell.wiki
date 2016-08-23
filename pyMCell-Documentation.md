@@ -3,6 +3,7 @@
 PyMcell allows for interfacing with PyNeuron. test_mcell_neuron_python.py shows some of these capabilities at a basic level. The ability of the two programs to affect each other during a simulation. In order to run this test however there are some necessary requirements. First you must get a version of neuron configured with python3 which is used for pymcell. If you have windows this is simply done with a pip3 command. Other wise you will need to download the neuron code from source and configure it with python3. The source can be found at NEURON's [homepage](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). From there you need to configure neuron with python3 as an alternative interpreter. This can be done by following the direction for setup. The instructions can be found for [macs](https://www.neuron.yale.edu/neuron/download/compilestd_osx), and [linux](https://www.neuron.yale.edu/neuron/download/compile_linux). The instructions on these pages can be followed mostly verbatim with the except to replace the path to the regular python binary with a path to your python3 binary when you add python as an alternative interpreter.
 ###More Resources
 [PyNeuron introduction](https://romaincaze.files.wordpress.com/2015/06/neuron_tuto.pdf)
+
 [PyNeuron Documentation](http://neuron.yale.edu/neuron/static/docs/neuronpython/firststeps.html)
 ##Function definitions:
 ###Introducton
