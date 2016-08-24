@@ -42,3 +42,5 @@ The "Trigger" portion will consist of the following built-in events:
     * obj "sphere" added
     * obj "sphere" removed
     * obj "sphere" changed
+
+Each of these events can be enabled and handled by user code in the form of "callbacks". If written in C++, these callbacks should be as fast as the current MCell internal code, but much more flexible. Callbacks of this type can handle all of an application's custom counting and visualization needs without the need for an extensive API.
