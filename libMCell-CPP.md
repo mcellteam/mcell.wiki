@@ -23,7 +23,7 @@ The libMCell event model will implement an event-generator/event-listener interf
 The "Trigger" portion will consist of the following built-in events:
 
 * Time-change events:
-    t change
+    * t change
 
 * Reaction events: (what where when)
     mol a created
