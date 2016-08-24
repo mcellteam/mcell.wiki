@@ -20,4 +20,25 @@ The libMCell event model will implement an event-generator/event-listener interf
 * Condition == context of event
 * Outcome == what happens if conditions are met
 
+The "Trigger" portion will consist of the following built-in events:
 
+* Time-change events:
+    t change
+
+* Reaction events: (what where when)
+    mol a created
+    mol a destroyed
+    reaction named "my_rxn" checked
+    reaction named "my_rxn" happens 
+
+* Diffusion events: (p0, p1, t, collision list)
+    mol a moved
+    molecule a collides with molecule b
+    mol a hits front or back of obj "sphere" or sphere[triangle i]
+    mol a crosses from front or crosses from back of obj "sphere" or sphere[triangle i]
+    mol a absorbed on front or back of obj "sphere" or sphere[triangle i]
+
+* Dynamic geometry events:
+    obj "sphere" added
+    obj "sphere" removed
+    obj "sphere" changed
