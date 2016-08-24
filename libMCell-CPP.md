@@ -22,8 +22,9 @@ The libMCell event model will implement an event-generator/event-listener interf
 
 The "Trigger" portion will consist of the following built-in events:
 
-* Time-change events:
-    * t change
+* Time-based events:
+    * Iteration step
+    * User-requested break
 
 * Reaction events: (what where when)
     * mol a created
@@ -44,3 +45,7 @@ The "Trigger" portion will consist of the following built-in events:
     * obj "sphere" changed
 
 Each of these events can be enabled and handled by user code in the form of "callbacks". If written in C++, these callbacks should be as fast as the current MCell internal code, but much more flexible. Callbacks of this type can handle all of an application's custom counting and visualization needs without the need for an extensive API.
+
+## Traditional MCell
+
+Eventually, the traditional mcell program will become an MDL interface to libMCell.
