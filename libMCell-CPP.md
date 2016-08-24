@@ -26,19 +26,19 @@ The "Trigger" portion will consist of the following built-in events:
     * t change
 
 * Reaction events: (what where when)
-    mol a created
-    mol a destroyed
-    reaction named "my_rxn" checked
-    reaction named "my_rxn" happens 
+    * mol a created
+    * mol a destroyed
+    * reaction named "my_rxn" checked
+    * reaction named "my_rxn" happens 
 
 * Diffusion events: (p0, p1, t, collision list)
-    mol a moved
-    molecule a collides with molecule b
-    mol a hits front or back of obj "sphere" or sphere[triangle i]
-    mol a crosses from front or crosses from back of obj "sphere" or sphere[triangle i]
-    mol a absorbed on front or back of obj "sphere" or sphere[triangle i]
+    * mol a moved
+    * molecule a collides with molecule b
+    * mol a hits front or back of obj "sphere" or sphere[triangle i]
+    * mol a crosses from front or crosses from back of obj "sphere" or sphere[triangle i]
+    * mol a absorbed on front or back of obj "sphere" or sphere[triangle i]
 
 * Dynamic geometry events:
-    obj "sphere" added
-    obj "sphere" removed
-    obj "sphere" changed
+    * obj "sphere" added
+    * obj "sphere" removed
+    * obj "sphere" changed
