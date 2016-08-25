@@ -48,4 +48,4 @@ Each of these events can be enabled and handled by user code in the form of "cal
 
 ## Traditional MCell
 
-Eventually, the traditional mcell program will become an MDL parsing interface to libMCell.
+Eventually, the traditional mcell program will become an MDL-parsing interface to libMCell.
