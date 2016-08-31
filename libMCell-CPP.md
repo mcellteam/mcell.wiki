@@ -48,9 +48,12 @@ Each of these events can be enabled and handled by user code in the form of "cal
 
 ## Counting Example
 
-Counting has been a somewhat complicated process in MCell because the MDL language has tried to anticipate and offer as many counting options and capabilities as imagined to be useful. The anticipated C++/Python API for libMCell will, instead, expose the features needed for end users to write their own counting code. The following example sketches out that interface.
+Counting has been a somewhat complicated process in MCell because the MDL language has tried to anticipate and offer as many counting options and capabilities as imagined to be useful. The anticipated C++/Python API for libMCell will, instead, expose the features needed for end users to write their own counting code. The library will also include various convenience functions built on top of this API to provide the traditional MCell counting functionality. The following example sketches out the proposed API.
 
 ```
+# TCO = Trigger, Condition, Outcome event model
+
+# Superclass of all TCO events will contain the time of the event
 class TCO_event:
      time
      
