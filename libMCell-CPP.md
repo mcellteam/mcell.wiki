@@ -51,7 +51,70 @@ Each of these events can be enabled and handled by user code in the form of "cal
 Counting has been a somewhat complicated process in MCell because the MDL language has tried to anticipate and offer as many counting options and capabilities as imagined to be useful. The anticipated C++/Python API for libMCell will, instead, expose the features needed for end users to write their own counting code. The following example sketches out that interface.
 
 ```
-  class mol_counter(TCO_listener):
+class TCO_event:
+     time
+     
+
+class TCO_mol_creation_event(TCO_event):
+     the_molecule  # the instance of the molecule (not just its species) that was created
+
+
+class TCO_listener:
+
+      def execute(self, the_event):
+          return
+
+
+# User-defined event types: implemented as user-specified subclasses of the generic TCO class
+
+
+# Here's our event handler to count mol a in the world:
+class mol_a_listener(TCO_listener):
+
+    count=0
+
+    def __init__(self):
+      self.count = 0
+
+    def execute(self, the_event):
+
+        if (type(the_event) is TCO_mol_creation_event):
+            if (the_event.the_molecule.species.name == "a":
+              self.count+=1
+        elif (type(the_event) is TCO_mol_destruction_event):
+            if (the_event.the_molecule.species.name == "a":
+              self.count-=1
+        else:
+           Oops!
+
+        return
+
+
+# Here's our event handler to count any mol in the world:
+class mol_listener(TCO_listener):
+ 
+    count = None
+    mol_name = None
+
+    def __init__(self, mol_name):
+      self.count = 0
+      self.mol_name = mol_name
+
+    def execute(self, the_event):
+
+        if (type(the_event) is TCO_mol_creation_event):
+            if (the_event.the_molecule.species.name == self.mol_name:
+              self.count+=1
+        elif (type(the_event) is TCO_mol_destruction_event):
+            if (the_event.the_molecule.species.name == self.mol_name:
+              self.count-=1
+        else:
+           Oops!
+
+        return
+
+# Here's our counter which counts any mol in the world, and registers itself in the model:
+class mol_counter(TCO_listener):
  
     count = None
     mol_name = None
