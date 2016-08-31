@@ -46,6 +46,37 @@ The "Trigger" portion will consist of the following built-in events:
 
 Each of these events can be enabled and handled by user code in the form of "callbacks". If written in C++, these callbacks should be as fast as the current MCell internal code, but much more flexible. Callbacks of this type can handle all of an application's custom counting and visualization needs without the need for an extensive API.
 
+## Counting Example
+
+Counting has been a somewhat complicated process in MCell because the MDL language has tried to anticipate and offer as many counting options and capabilities as imagined to be useful. The anticipated C++/Python API for libMCell will, instead, expose the features needed for end users to write their own counting code. The following example sketches out that interface.
+
+``
+  class mol_counter(TCO_listener):
+ 
+    count = None
+    mol_name = None
+
+    def __init__(self, the_model, mol_name):
+      self.count = 0
+      self.mol_name = mol_name
+      the_model.register_event_handler(pm.TCO_mol_creation_flag | pm.TCO_mol_destruction_flag, self)
+
+    def execute(self, the_event):
+
+        if (type(the_event) is TCO_mol_creation_event):
+            if (the_event.the_molecule.species.name == self.mol_name:
+              self.count+=1
+        elif (type(the_event) is TCO_mol_destruction_event):
+            if (the_event.the_molecule.species.name == self.mol_name:
+              self.count-=1
+        else:
+           Oops!
+
+        return
+
+
+
+
 ## Traditional MCell
 
 Eventually, the traditional mcell program will become an MDL-parsing interface to libMCell.
