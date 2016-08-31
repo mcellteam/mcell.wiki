@@ -56,17 +56,15 @@ Counting has been a somewhat complicated process in MCell because the MDL langua
 # Superclass of all TCO events will contain the time of the event
 class TCO_event:
      time
-     
 
-class TCO_mol_creation_event(TCO_event):
-     the_molecule  # the instance of the molecule (not just its species) that was created
-
-
+# Superclass of all TCO event listeners
 class TCO_listener:
-
       def execute(self, the_event):
           return
 
+# The molecule creation event subclass contains the molecule (or molecules?) that have been created
+class TCO_mol_creation_event(TCO_event):
+     the_molecule  # the instance of the molecule (not just its species) that was created
 
 # User-defined event types: implemented as user-specified subclasses of the generic TCO class
 
