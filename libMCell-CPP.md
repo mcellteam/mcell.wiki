@@ -14,7 +14,7 @@ The C++ version of libMCell is intended to provide a convenient and high perform
 
 ## Event Model
 
-The libMCell event model will implement an event-generator/event-listener interface. It will follow the "Trigger, Condition, Outcome" model described in earlier MCell documentation:
+The libMCell event model will implement an event-generator/event-listener interface. It will follow the "Trigger, Condition, Outcome" model described in earlier MCell documentation. These are implemented as specific instances of the generic TCO class:
 
 * Trigger == an event
 * Condition == context of event
@@ -44,6 +44,9 @@ The "Trigger" portion will consist of the following built-in events:
     * obj "sphere" removed
     * obj "sphere" changed
 
+* User-defined event types:
+    * implemented as user-specified subclasses of the generic TCO class
+
 Each of these events can be enabled and handled by user code in the form of "callbacks". If written in C++, these callbacks should be as fast as the current MCell internal code, but much more flexible. Callbacks of this type can handle all of an application's custom counting and visualization needs without the need for an extensive API.
 
 ## Counting Example
@@ -66,8 +69,6 @@ class TCO_listener:
 #   that have been created
 class TCO_mol_creation_event(TCO_event):
      the_molecule  # the instance of the molecule (not species) that was created
-
-# User-defined event types: implemented as user-specified subclasses of the generic TCO class
 
 
 # Here's our event handler to count mol a in the world:
