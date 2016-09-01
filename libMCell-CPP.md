@@ -65,7 +65,7 @@ class TCO_listener:
 # The molecule creation event subclass contains the molecule (or molecules?)
 #   that have been created
 class TCO_mol_creation_event(TCO_event):
-     the_molecule  # the instance of the molecule (not just its species) that was created
+     the_molecule  # the instance of the molecule (not species) that was created
 
 # User-defined event types: implemented as user-specified subclasses of the generic TCO class
 
@@ -115,7 +115,8 @@ class mol_listener(TCO_listener):
 
         return
 
-# Here's our counter which counts any mol in the world, and registers itself in the model:
+# Here's our counter which counts any mol in the world,
+#   and registers itself in the model:
 class mol_counter(TCO_listener):
  
     count = None
@@ -124,7 +125,9 @@ class mol_counter(TCO_listener):
     def __init__(self, the_model, mol_name):
       self.count = 0
       self.mol_name = mol_name
-      the_model.register_event_handler(pm.TCO_mol_creation_flag | pm.TCO_mol_destruction_flag, self)
+      the_model.register_event_handler(
+        pm.TCO_mol_creation_flag | pm.TCO_mol_destruction_flag, self
+        )
 
     def execute(self, the_event):
 
