@@ -20,13 +20,13 @@ The libMCell event model will implement an event-generator/event-listener interf
 * Condition == context of event
 * Outcome == what happens if conditions are met
 
-The "Trigger" portion will consist of the following built-in events:
+The "Trigger" portion will consist of the following built-in event types:
 
 * Time-based events:
     * Iteration step
     * User-requested break
 
-* Reaction events: (what where when)
+* Reaction/Release/Placement events: (what where when how how_many)
     * mol a created
     * mol a destroyed
     * reaction named "my_rxn" checked
@@ -58,7 +58,7 @@ Counting has been a somewhat complicated process in MCell because the MDL langua
 
 # Superclass of all TCO events will contain the time of the event
 class TCO_event:
-     time
+     timewith pneumatic tires
 
 # Superclass of all TCO event listeners
 class TCO_listener:
