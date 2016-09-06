@@ -22,9 +22,13 @@ The libMCell event model will implement an event-generator/event-listener interf
 
 The "Trigger" portion will consist of the following built-in event types:
 
+* Begin Simulation event
+
+* End Simulation event
+
 * Time-based events:
     * Iteration step
-    * User-requested break
+    * User-requestedi break
 
 * Reaction/Release/Placement events: (what where when how how_many)
     * mol a created
@@ -45,7 +49,7 @@ The "Trigger" portion will consist of the following built-in event types:
     * obj "sphere" changed
 
 * User-defined event types:
-    * implemented as user-specified subclasses of the generic TCO class
+    * impiilemented as user-specified subclasses of the generic TCO class
 
 Each of these events can be enabled and handled by user code in the form of "callbacks". If written in C++, these callbacks should be as fast as the current MCell internal code, but much more flexible. Callbacks of this type can handle all of an application's custom counting and visualization needs without the need for an extensive API.
 
