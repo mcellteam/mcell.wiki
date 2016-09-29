@@ -2,9 +2,6 @@
 
 ## Overview
 
-* This feature is currently only in the **periodic_BC_ng** branch. 
-* Don't use the **periodic_BC** branch. That one is outdated and should probably be removed.
-
 There are two forms of periodic boundary conditions available in _MCell_: traditional and mirrored geometry. 
 
 With traditional PBCs, molecules simply wrap around when they hit the edge of boundary. For instance, if a molecule hits the the positive X boundary of the periodic box, then it will wrap around to the negative X boundary and continue diffusing from there.
