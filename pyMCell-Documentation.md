@@ -195,6 +195,6 @@ mcell_add_reaction_output_block adds a reaction data output block the to the sim
 
 <a name="mcell_create_viz_output"></a>
 #### Mcell - Create Visual Data Output
-    mcell_create_viz_output(MCELL_STATE *state, char *filename, struct mcell_species *mol_viz_list, long long start, long long end, long long step) 
+    mcell_create_viz_output(MCELL_STATE *state, char *filename, struct mcell_species *mol_viz_list, long long start, long long end, long long step, bool ascii_output) 
 
-mcell_create_viz_ouput creates a new set of viz ouptut to be exported to a specified file.
+mcell_create_viz_ouput creates a new set of viz output to be exported to a specified file. When ascii_output is True, the output is in readable text format, otherwise binary cellblender mode is used.
